@@ -1,10 +1,11 @@
 
 local function removeIconTag(tag)
-	if ICON_TAG_LIST[strlower(tag:sub(2, -2))] then return "" end
+	if ICON_TAG_LIST[utf8.lower(tag:sub(2, -2))] then return "" end
 end
 local replace = string.gsub
-BadBoyConfig:RegisterEvent("ADDON_LOADED")
-BadBoyConfig:SetScript("OnEvent", function(frame, evt, addon)
+local loader = CreateFrame("Frame")
+loader:RegisterEvent("ADDON_LOADED")
+loader:SetScript("OnEvent", function(frame, evt, addon)
 	if addon ~= "BadBoy_CCleaner" then return end
 	if type(BADBOY_CCLEANER) ~= "table" then
 		BADBOY_CCLEANER = {
@@ -13,25 +14,24 @@ BadBoyConfig:SetScript("OnEvent", function(frame, evt, addon)
 			"murloc",
 		}
 	end
-	local text
-	for i=1, #BADBOY_CCLEANER do
-		if not text then
-			text = BADBOY_CCLEANER[i]
+	for i = #BADBOY_CCLEANER, 1, -1 do
+		local word = BADBOY_CCLEANER[i]
+		if type(word) == "string" and word:find("%S") then
+			BADBOY_CCLEANER[i] = utf8.lower(word)
 		else
-			text = text.."\n"..BADBOY_CCLEANER[i]
+			tremove(BADBOY_CCLEANER, i)
 		end
 	end
-	BadBoyCCleanerEditBox:SetText(text or "")
+	BadBoyCCleanerEditBox:SetText(table.concat(BADBOY_CCLEANER, "\n"))
 	BadBoyCCleanerNoIconButton:SetChecked(BADBOY_NOICONS)
 
 	--main filtering function
 	ChatFrame_AddMessageEventFilter("CHAT_MSG_CHANNEL", function(_,_,msg,player,...)
 		local chanid = select(5, ...)
-		if chanid == 0 then return end --Only scan official custom channels (gen/trade)
-		--if not CanComplainChat(player) then return end --Don't filter ourself
-		local lowered = (msg):lower() --lower all text
-		for i=1, #BADBOY_CCLEANER do --scan DB for matches
-			if lowered:find(BADBOY_CCLEANER[i], nil, true) then
+		if chanid == 0 then return end
+		local lowered = utf8.lower(msg)
+		for i=1, #BADBOY_CCLEANER do
+			if lowered:find(BADBOY_CCLEANER[i], 1, true) then
 				return true --found a trigger, filter
 			end
 		end

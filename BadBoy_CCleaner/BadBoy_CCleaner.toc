@@ -1,9 +1,10 @@
-## Interface: 30300
+## Interface: 50400
+## X-SIRUS-VERSION: 1
 ## Version: 3.05
 ## Title: BadBoy_CCleaner
-## Notes: |@Version: 2@|Filter crap from your chat.
-## Notes-frFR: |@Version: 2@|Filtre de la connerie dans votre chat.
-## Author: Funkydude
+## Notes: Filter crap from your chat.
+## Notes-frFR: Filtre de la connerie dans votre chat.
+## Author: Sirus
 ## Dependencies: BadBoy
 ## SavedVariables: BADBOY_CCLEANER, BADBOY_NOICONS
 ## X-Category: Chat/Communication
